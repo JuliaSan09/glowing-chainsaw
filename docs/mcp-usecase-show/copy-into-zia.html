@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Copy into Zoho Show Zia — Cursor MCP use case</title>
+  <style>
+    :root { font-family: Calibri, Segoe UI, sans-serif; color: #1b2433; }
+    body { max-width: 920px; margin: 32px auto; padding: 0 20px 80px; }
+    h1 { color: #0b1f3a; }
+    .kicker { color: #c4292e; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+    textarea { width: 100%; min-height: 420px; font: 14px/1.4 ui-monospace, Menlo, monospace; padding: 12px; box-sizing: border-box; }
+    button { background: #c4292e; color: #fff; border: 0; padding: 10px 18px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #a21f24; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+    td, th { border: 1px solid #d5dee8; padding: 8px 10px; text-align: left; }
+    figure { margin: 24px 0; padding: 12px; background: #f3f5f8; }
+    img { max-width: 100%; height: auto; display: block; }
+    figcaption { margin-top: 8px; color: #4a5568; }
+    code { background: #f3f5f8; padding: 1px 4px; }
+    .ok { color: #1f7a6e; font-weight: 700; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <p class="kicker">Zoho Show · Generate a presentation using Zia</p>
+  <h1>Copy the prompt, then drop in the images</h1>
+  <p>Zia’s 2,500-character box cannot hold JPEGs. Copy the prompt, generate, then insert the pictures on this page onto the <code>[IMG]</code> slides.</p>
+
+  <h2>Settings</h2>
+  <table>
+    <tr><th>Slide Limit</th><td>Largest (not Small)</td></tr>
+    <tr><th>Content Tone</th><td>Professional</td></tr>
+    <tr><th>Visual Style</th><td>Content with Placeholders</td></tr>
+    <tr><th>Theme</th><td>Basic or Executive</td></tr>
+  </table>
+
+  <h2>Prompt</h2>
+  <p><button type="button" id="copy">Copy prompt</button><span id="ok" class="ok" hidden>Copied</span></p>
+  <textarea id="prompt" readonly></textarea>
+
+  <h2>Insert these JPEGs after Generate</h2>
+  <p>Download <code>Cursor-MCP-Usecase-Screenshots.zip</code> if this page cannot see the <code>images/</code> folder. Replace placeholders with live CRM captures before presenting.</p>
+
+  <figure>
+    <figcaption><strong>Slide 7</strong> — <code>07-prompt-screenshots.jpg</code></figcaption>
+    <img src="images/07-prompt-screenshots.jpg" alt="Cursor screenshot prompt placeholder">
+  </figure>
+  <figure>
+    <figcaption><strong>Slide 10</strong> — <code>10-crm-permian-account.jpg</code></figcaption>
+    <img src="images/10-crm-permian-account.jpg" alt="Permian account placeholder">
+  </figure>
+  <figure>
+    <figcaption><strong>Slide 11</strong> — <code>11-crm-rfq-lead.jpg</code></figcaption>
+    <img src="images/11-crm-rfq-lead.jpg" alt="RFQ lead placeholder">
+  </figure>
+  <figure>
+    <figcaption><strong>Slide 12</strong> — <code>12-crm-territory-workflows.jpg</code></figcaption>
+    <img src="images/12-crm-territory-workflows.jpg" alt="Workflows placeholder">
+  </figure>
+  <figure>
+    <figcaption><strong>Slide 14</strong> — <code>14-final-screenshot.jpg</code></figcaption>
+    <img src="images/14-final-screenshot.jpg" alt="Final deal screenshot placeholder">
+  </figure>
+
+  <script>
+    const prompt = `Professional 16:9 Zoho internal demo. Sparse slides, large titles. Do not reorder. After each [IMG] make a full-slide image placeholder.
+
+Title: From MCP to a published CRM use case
+Subtitle: Cursor · CRM Plus test account · Wireless Telemetry · Zoho Show
+
+1 Title
+2 Agenda: MCP connect; assigned draft; screenshot URLs; test-account proof; published example
+3 MCP: Cursor cloud agent ↔ Zoho CRM Plus. Org Cooper and Co, domain org60040760589, paid CRM Plus, julia.edwards+crm4e@zohotest.com
+4 MCP tools live: ZohoCRM_* via Zoho-CRM-Data-Metadata, CRM-Automation-Workflows, Custom-views. Auth already linked on the test account
+5 Draft: Use case assigned with Salomi agent first draft already attached. We do not run Salomi. We work from that draft in Cursor
+6 Instruct Cursor: implement the draft in the test CRM, then return screenshot URLs and where each shot sits in the write-up
+7 [IMG] 07-prompt-screenshots.jpg
+8 Wireless Telemetry in Cooper and Co: industry segments Oil & Gas, Water, Agriculture; territory routing; RFQ alert workflow
+9 Sample records: Permian Oil Sensors; Bay Area Water Authority; Midwest AgriSense; Claire Henderson RFQ lead
+10 [IMG] 10-crm-permian-account.jpg
+11 [IMG] 11-crm-rfq-lead.jpg
+12 [IMG] 12-crm-territory-workflows.jpg
+13 Final test proof: deals Permian Basin SCADA, Bay Area Water Telemetry, Midwest Sensor Grid + Assign * and RFQ Alert rules
+14 [IMG] 14-final-screenshot.jpg
+15 Published close: real Zoho CRM use-case page as the end state after rewrite, screenshots, and anonymization
+16 Questions / URLs cheat sheet`;
+    const ta = document.getElementById("prompt");
+    ta.value = prompt;
+    document.getElementById("copy").onclick = async () => {
+      ta.select();
+      try {
+        await navigator.clipboard.writeText(prompt);
+      } catch (e) {
+        document.execCommand("copy");
+      }
+      document.getElementById("ok").hidden = false;
+    };
+  </script>
+</body>
+</html>
