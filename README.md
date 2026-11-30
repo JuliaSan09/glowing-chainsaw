@@ -2,7 +2,7 @@
 
 ## Cursor MCP → CRM Plus use-case workflow
 
-- [Zoho Show deck](docs/mcp-usecase-show/README.md) — MCP connect, assigned Salomi draft, screenshot URLs, Wireless Telemetry in Cooper and Co, published close
+- [Zoho Show deck](docs/mcp-usecase-show/README.md) — Cursor, Zoho MCP as the catalyst, the Ed Nova test account, Wireless Telemetry
 - Import `docs/mcp-usecase-show/Cursor-MCP-Usecase-Demo.pptx` into Zoho Show, or paste the Zia prompt from that folder
 
 ## Ekya / CMR admissions CRM evaluation

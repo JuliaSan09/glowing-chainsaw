@@ -33,56 +33,53 @@
     <tr><th>Theme</th><td>Basic or Executive</td></tr>
   </table>
 
-  <h2>Prompt</h2>
+  <h2>Prompt (1,835 / 2,500)</h2>
   <p><button type="button" id="copy">Copy prompt</button><span id="ok" class="ok" hidden>Copied</span></p>
   <textarea id="prompt" readonly></textarea>
 
   <h2>Insert these JPEGs after Generate</h2>
-  <p>Download <code>Cursor-MCP-Usecase-Screenshots.zip</code> if this page cannot see the <code>images/</code> folder. Replace placeholders with live CRM captures before presenting.</p>
+  <p>Download <code>Cursor-MCP-Usecase-Screenshots.zip</code> if this page cannot see the <code>images/</code> folder. Slides 13 and 15 are still empty frames.</p>
 
   <figure>
-    <figcaption><strong>Slide 7</strong> — <code>07-prompt-screenshots.jpg</code></figcaption>
-    <img src="images/07-prompt-screenshots.jpg" alt="Cursor screenshot prompt placeholder">
+    <figcaption><strong>Slide 4</strong> — <code>01-zoho-mcp-add-to-cursor.jpg</code></figcaption>
+    <img src="images/01-zoho-mcp-add-to-cursor.jpg" alt="Add Zoho MCP to Cursor">
   </figure>
   <figure>
-    <figcaption><strong>Slide 10</strong> — <code>10-crm-permian-account.jpg</code></figcaption>
-    <img src="images/10-crm-permian-account.jpg" alt="Permian account placeholder">
+    <figcaption><strong>Slide 6</strong> — <code>02-cursor-mcp-panel.jpg</code></figcaption>
+    <img src="images/02-cursor-mcp-panel.jpg" alt="Cursor MCP panel">
   </figure>
   <figure>
-    <figcaption><strong>Slide 11</strong> — <code>11-crm-rfq-lead.jpg</code></figcaption>
-    <img src="images/11-crm-rfq-lead.jpg" alt="RFQ lead placeholder">
+    <figcaption><strong>Slide 9</strong> — <code>03-instruct-screenshots.jpg</code></figcaption>
+    <img src="images/03-instruct-screenshots.jpg" alt="Screenshot instruction in the Wireless telemetry chat">
   </figure>
   <figure>
-    <figcaption><strong>Slide 12</strong> — <code>12-crm-territory-workflows.jpg</code></figcaption>
-    <img src="images/12-crm-territory-workflows.jpg" alt="Workflows placeholder">
-  </figure>
-  <figure>
-    <figcaption><strong>Slide 14</strong> — <code>14-final-screenshot.jpg</code></figcaption>
-    <img src="images/14-final-screenshot.jpg" alt="Final deal screenshot placeholder">
+    <figcaption><strong>Slide 11</strong> — <code>04-crmplus-accounts.jpg</code></figcaption>
+    <img src="images/04-crmplus-accounts.jpg" alt="Ed Nova accounts list">
   </figure>
 
   <script>
-    const prompt = `Professional 16:9 Zoho internal demo. Sparse slides, large titles. Do not reorder. After each [IMG] make a full-slide image placeholder.
+    const prompt = `Professional 16:9 internal demo. Sparse slides, large titles. Do not reorder. After each [IMG] make a full-slide image placeholder. Do not name any person.
 
-Title: From MCP to a published CRM use case
-Subtitle: Cursor · CRM Plus test account · Wireless Telemetry · Zoho Show
+Title: Cursor, Zoho MCP, the test account
+Subtitle: Wireless Telemetry on CRM Plus. Zoho MCP is the catalyst.
+
+Analogy: Cursor and the test account are the reactants. Zoho MCP is the catalyst. It does not write the use case and it is not the CRM. It lets Cursor act inside the test account. The product is the Wireless Telemetry build, then the published page.
 
 1 Title
-2 Agenda: MCP connect; assigned draft; screenshot URLs; test-account proof; published example
-3 MCP: Cursor cloud agent ↔ Zoho CRM Plus. Org Cooper and Co, domain org60040760589, paid CRM Plus, julia.edwards+crm4e@zohotest.com
-4 MCP tools live: ZohoCRM_* via Zoho-CRM-Data-Metadata, CRM-Automation-Workflows, Custom-views. Auth already linked on the test account
-5 Draft: Use case assigned with Salomi agent first draft already attached. We do not run Salomi. We work from that draft in Cursor
-6 Instruct Cursor: implement the draft in the test CRM, then return screenshot URLs and where each shot sits in the write-up
-7 [IMG] 07-prompt-screenshots.jpg
-8 Wireless Telemetry in Cooper and Co: industry segments Oil & Gas, Water, Agriculture; territory routing; RFQ alert workflow
-9 Sample records: Permian Oil Sensors; Bay Area Water Authority; Midwest AgriSense; Claire Henderson RFQ lead
-10 [IMG] 10-crm-permian-account.jpg
-11 [IMG] 11-crm-rfq-lead.jpg
-12 [IMG] 12-crm-territory-workflows.jpg
-13 Final test proof: deals Permian Basin SCADA, Bay Area Water Telemetry, Midwest Sensor Grid + Assign * and RFQ Alert rules
-14 [IMG] 14-final-screenshot.jpg
-15 Published close: real Zoho CRM use-case page as the end state after rewrite, screenshots, and anonymization
-16 Questions / URLs cheat sheet`;
+2 The reaction: Cursor + Zoho MCP + Ed Nova CRM Plus. Portal crmplus.zoho.in/cooperandco. Org org60040760589.
+3 Show and tell — Zoho MCP connected to Cursor. Client = Cursor. Button = Add to Cursor. API key stays masked.
+4 [IMG] 01-zoho-mcp-add-to-cursor.jpg
+5 Show and tell — same link inside the Wireless telemetry CRM Plus chat. Zoho-CRM-Data-Metadata, CRM-Automation-Workflows, and Custom-views are on.
+6 [IMG] 02-cursor-mcp-panel.jpg
+7 Draft: an agent writes the first use case and hands it over. We do not generate it. We implement that draft in the test account and make it better.
+8 Instruct screenshots in that chat: "Let's implement this. Two steps — first rewrite this into the use case as part of the solutions. Show me the rewritten document, then implement it in the test account and redo the screenshots." Place the stills in the use-case write-up, on the solution and the result.
+9 [IMG] 03-instruct-screenshots.jpg
+10 Test-account output: Ed Nova Accounts. Permian Oil Sensors LLC, Bay Area Water Authority, Midwest AgriSense Co.
+11 [IMG] 04-crmplus-accounts.jpg
+12 Final screenshot: Wireless Telemetry as built in the test account. Hero still for the result.
+13 [IMG] 05-final-screenshot.jpg
+14 Close on the published Wireless Telemetry CRM Plus use case.
+15 [IMG] 06-published-usecase.jpg`;
     const ta = document.getElementById("prompt");
     ta.value = prompt;
     document.getElementById("copy").onclick = async () => {

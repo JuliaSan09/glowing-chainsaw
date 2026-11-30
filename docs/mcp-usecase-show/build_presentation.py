@@ -214,64 +214,53 @@ def make_frame(name, kicker_txt, cue, body_lines):
 
 
 def prepare_images():
-    frames = [
-        (
-            "07-prompt-screenshots.jpg",
-            "Step 3 · instruct the agent",
-            "Chat prompt in Cursor",
-            [
-                '"Share the best CRM URLs for screenshots"',
-                '"Tell me where in the use case to place each shot"',
-                "Agent returns deep links under /crm/org60040760589/...",
-            ],
-        ),
-        (
-            "10-crm-permian-account.jpg",
-            "Step 4 · test account",
-            f"{BASE}/tab/Accounts/902823000002404001",
-            [
-                "Permian Oil Sensors LLC",
-                "Industry Segment = Oil & Gas  ·  Territory = Southwest",
-                "Description: Wireless telemetry customer",
-            ],
-        ),
-        (
-            "11-crm-rfq-lead.jpg",
-            "Step 4 · RFQ lead",
-            f"{BASE}/tab/Leads/902823000002399091",
-            [
-                "Claire Henderson · Permian Oil Sensors LLC",
-                "RFQ Requested = true  ·  Product Interest = Full Telemetry Suite",
-                "RFQ-2026-0142: 48 wireless pressure sensors + 4 gateways",
-            ],
-        ),
-        (
-            "12-crm-territory-workflows.jpg",
-            "Step 4 · automation",
-            "Setup → Automation → Workflow Rules",
-            [
-                "Assign Southwest / West Coast / Midwest / Southeast Leads",
-                "RFQ Alert and Follow-up",
-                "Stamp Territory by State and ZIP  ·  Convert Sales Ready Leads",
-            ],
-        ),
-        (
-            "14-final-screenshot.jpg",
-            "Step 4 · final shot",
-            f"{BASE}/tab/Potentials/902823000002397002",
-            [
-                "Permian Basin SCADA Rollout  ·  ₹185,000  ·  Full Suite",
-                "Pair with Bay Area Water Telemetry + Midwest Sensor Grid",
-                "This is the hero still for the use-case Results section",
-            ],
-        ),
+    """Keep the live stills. Only draw frames we do not have yet."""
+    IMG.mkdir(parents=True, exist_ok=True)
+    have = [
+        "01-zoho-mcp-add-to-cursor.jpg",
+        "02-cursor-mcp-panel.jpg",
+        "03-instruct-screenshots.jpg",
+        "04-crmplus-accounts.jpg",
     ]
-    for args in frames:
-        make_frame(*args)
+    for name in have:
+        path = IMG / name
+        if not path.exists():
+            raise SystemExit(f"Missing screenshot {path}")
+        print("keep", name, path.stat().st_size)
+    make_frame(
+        "05-final-screenshot.jpg",
+        "4 · Final screenshot",
+        "Wireless Telemetry result in Ed Nova",
+        [
+            "Drop the hero still of the finished test-account build.",
+            "This is the shot that sits on the result of the use case.",
+        ],
+    )
+    make_frame(
+        "06-published-usecase.jpg",
+        "5 · Published",
+        "Wireless Telemetry CRM Plus on zoho.com",
+        [
+            "Drop the live published use-case page.",
+            "This is the close of the deck.",
+        ],
+    )
+    # Retire earlier placeholder names so the zip matches this prompt.
+    for stale in [
+        "07-prompt-screenshots.jpg",
+        "10-crm-permian-account.jpg",
+        "11-crm-rfq-lead.jpg",
+        "12-crm-territory-workflows.jpg",
+        "14-final-screenshot.jpg",
+    ]:
+        path = IMG / stale
+        if path.exists():
+            path.unlink()
+            print("removed", stale)
     zip_path = HERE / "Cursor-MCP-Usecase-Screenshots.zip"
     with ZipFile(zip_path, "w", ZIP_DEFLATED) as zf:
-        for p in sorted(IMG.glob("*.jpg")):
-            zf.write(p, arcname=p.name)
+        for img in sorted(IMG.glob("*.jpg")):
+            zf.write(img, arcname=img.name)
     print("zip", zip_path, zip_path.stat().st_size)
 
 
@@ -281,289 +270,179 @@ def build():
     prs.slide_width = W
     prs.slide_height = H
 
-    # 1 Title
     s = blank(prs)
     box(s, Inches(0), Inches(0), W, H, NAVY)
     box(s, Inches(0), Inches(0), W, Inches(0.12), RED)
-    t = tb(s, Inches(0.8), Inches(2.2), Inches(11.5), Inches(1.4))
+    t = tb(s, Inches(0.8), Inches(1.9), Inches(11.6), Inches(1.6))
     tf = t.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
     run = p.add_run()
-    run.text = "From MCP to a published CRM use case"
+    run.text = "Cursor, Zoho MCP, the test account"
     _set_run(run, 40, WHITE, bold=True)
-    t2 = tb(s, Inches(0.8), Inches(3.8), Inches(11.5), Inches(1.2))
+    t2 = tb(s, Inches(0.8), Inches(3.7), Inches(11.6), Inches(1.4))
     tf2 = t2.text_frame
     tf2.word_wrap = True
     p2 = tf2.paragraphs[0]
     run2 = p2.add_run()
-    run2.text = "Cursor  ·  CRM Plus test account  ·  Wireless Telemetry  ·  Zoho Show"
-    _set_run(run2, 20, GOLD)
-    set_notes(
-        s,
-        "Open with the end-to-end story: MCP-connected Cursor on the Cooper and Co "
-        "CRM Plus test org, working from Salomi’s assigned draft, through screenshots, "
-        "to a published Zoho CRM use case. Worked example: Wireless Telemetry.",
-    )
+    run2.text = "Wireless Telemetry on CRM Plus"
+    _set_run(run2, 24, GOLD)
+    p3 = tf2.add_paragraph()
+    run3 = p3.add_run()
+    run3.text = "Zoho MCP is the catalyst"
+    _set_run(run3, 22, WHITE)
+    set_notes(s, "Open on the reaction: Cursor and the test account are the reactants. Zoho MCP is the catalyst.")
 
-    # 2 Agenda
     s = blank(prs)
     rail(s)
-    kicker(s, "Order")
-    title_block(s, "Five beats")
-    bullets(
-        s,
-        [
-            "Connect MCP — Cursor to the CRM Plus test account",
-            "Receive the assigned use-case draft (Salomi’s agent already wrote it)",
-            "Instruct Cursor for screenshot URLs and placement",
-            "Show the Wireless Telemetry build in Cooper and Co",
-            "Close on a real published Zoho CRM use case",
-        ],
-    )
-    footer(s, "Agenda")
-    set_notes(s, "Keep this visible for 10 seconds. Do not detour into Catalyst PartnerStories.")
+    kicker(s, "The reaction")
+    title_block(s, "Cursor  ·  Zoho MCP  ·  Test account")
+    bullets(s, [
+        "Cursor and the Ed Nova test account are the two reactants",
+        "Zoho MCP is the catalyst: it does not write the use case, and it is not the CRM",
+        "It lets Cursor act inside the test account",
+        "Portal: crmplus.zoho.in/cooperandco  ·  org org60040760589",
+        "The product is the Wireless Telemetry build, then the published page",
+    ], size=20)
+    footer(s, "Analogy")
+    set_notes(s, "Say the analogy once, then go to the stills.")
 
-    # 3 MCP connect
     s = blank(prs)
     rail(s)
-    kicker(s, "1 · MCP")
-    title_block(s, "Cursor connected to the CRM Plus test account")
-    bullets(
-        s,
-        [
-            "Org: Cooper and Co  ·  domain org60040760589  ·  paid CRM Plus",
-            "Login: julia.edwards+crm4e@zohotest.com (shown as ACP Pradhyuman)",
-            "CRM: https://crm.zoho.com/crm/org60040760589/",
-            "CRM Plus home: https://crmplus.zoho.com/org60040760589/index.do",
-            "If the browser is on .in / .eu, swap only the host — keep the org path",
-        ],
-        size=18,
-    )
-    footer(s, "MCP connect", "LIVE: getOrganization")
-    set_notes(
-        s,
-        "Say: MCP is already authenticated on this Cursor project to the test CRM Plus org. "
-        "We prove it with ZohoCRM_getOrganization, not a fresh login dance on stage.",
+    kicker(s, "1 · Show and tell")
+    title_block(s, "Connect Zoho MCP to Cursor")
+    bullets(s, [
+        "Zoho MCP server page, client set to Cursor",
+        "Add to Cursor writes the server into Cursor",
+        "The API key stays masked",
+        "This is the catalyst being seated between Cursor and the test account",
+    ])
+    footer(s, "MCP → Cursor")
+    set_notes(s, "Talk over the next still. Do not read the masked key.")
+
+    add_screenshot_slide(
+        prs, "1 · Show and tell", "Add to Cursor",
+        IMG / "01-zoho-mcp-add-to-cursor.jpg",
+        "Zoho MCP server",
+        "Connect to Your Zoho MCP Server. Cursor is selected. Add to Cursor.",
+        cue="[IMG] Add to Cursor",
     )
 
-    # 4 MCP tools
     s = blank(prs)
     rail(s)
-    kicker(s, "1 · MCP")
-    title_block(s, "What the agent can call")
-    bullets(
-        s,
-        [
-            "Zoho-CRM-Data-Metadata — modules, fields, records, COQL",
-            "CRM-Automation-Workflows — workflow rules and field updates",
-            "Custom-views — custom views and buttons",
-            "Each namespace exposes mcp_auth; on this project status is already ready",
-            "The agent writes into the same Cooper and Co org you open in the browser",
-        ],
-        size=18,
-    )
-    footer(s, "MCP tools")
-    set_notes(s, "Optional: flash Cursor MCP panel. Do not re-auth live unless asked.")
+    kicker(s, "1 · Show and tell")
+    title_block(s, "The same link, inside the chat")
+    bullets(s, [
+        "Chat: Wireless telemetry CRM Plus",
+        "Zoho-CRM-Data-Metadata, CRM-Automation-Workflows, and Custom-views are on",
+        "Cursor can now read and write the Ed Nova test account through those tools",
+    ])
+    footer(s, "MCP panel")
+    set_notes(s, "Point at the toggles. One Catalyst server may still say Sign In; the CRM servers are the ones this build uses.")
 
-    # 5 Draft from Salomi
+    add_screenshot_slide(
+        prs, "1 · Show and tell", "Zoho MCP servers on in Cursor",
+        IMG / "02-cursor-mcp-panel.jpg",
+        "Cursor MCP panel",
+        "MCP menu in the Wireless telemetry CRM Plus chat.",
+        cue="[IMG] MCP panel",
+    )
+
     s = blank(prs)
     rail(s)
-    kicker(s, "2 · Draft")
-    title_block(s, "The first draft is already there")
-    bullets(
-        s,
-        [
-            "When the use case is assigned, Salomi’s agent has already generated the draft",
-            "We do not run Salomi’s agent in this workflow",
-            "We open that draft in Cursor and ask the cloud agent to implement it in CRM",
-            "Worked example for this deck: Wireless Telemetry on CRM Plus",
-        ],
-    )
-    footer(s, "Assigned draft", "Salomi = draft source")
-    set_notes(
-        s,
-        "Correct any misconception: Salomi is upstream. Our job starts at the assigned draft.",
-    )
+    kicker(s, "2 · The draft")
+    title_block(s, "An agent writes the first use case")
+    bullets(s, [
+        "An agent produces the first draft and hands it over",
+        "We do not generate that draft",
+        "We take it into Cursor, implement it in the test account, and make it better",
+        "Worked example: Wireless Telemetry on CRM Plus",
+    ])
+    footer(s, "Assigned draft")
+    set_notes(s, "Do not name the person who built the draft agent. The point is the handoff.")
 
-    # 6 Instruct screenshots
     s = blank(prs)
     rail(s)
     kicker(s, "3 · Screenshots")
-    title_block(s, "How we ask for screens — and where they go")
-    bullets(
-        s,
-        [
-            "After the CRM build: ask for the best screenshot URLs",
-            "Ask where each shot sits in the use-case write-up (Features / Solution / Results)",
-            "Agent returns deep links under /crm/org60040760589/tab/...",
-            "We capture the stills ourselves; blur Cooper and Co and the login",
-            "Stills land in the use-case markdown / Show images folder — not in Zia’s text box",
-        ],
-        size=18,
-    )
-    footer(s, "Screenshot brief")
-    set_notes(
-        s,
-        "Prompt pattern from prior builds: “share the urls” + “tell me where in the use case to place them”.",
-    )
+    title_block(s, "How we ask, and where the shots go", size=32)
+    bullets(s, [
+        "Same chat: Let's implement this.",
+        "Two steps: rewrite it into the use case, as part of the solutions",
+        "Show the rewritten document, then implement it in the test account and redo the screenshots",
+        "The stills go into the use-case write-up, on the solution and on the result",
+    ], size=20)
+    footer(s, "Instruct")
+    set_notes(s, "Read the prompt on the next still. This is the only instruction captured from that chat so far.")
 
-    # 7 IMG prompt
     add_screenshot_slide(
-        prs,
-        "3 · Screenshots",
-        "Replace with the Cursor chat that asks for URLs",
-        IMG / "07-prompt-screenshots.jpg",
-        "Instruct",
-        "Drop a still of the Cursor prompt asking for screenshot URLs and placement.",
-        cue="[IMG] Cursor prompt",
+        prs, "3 · Screenshots", "The instruction in the chat",
+        IMG / "03-instruct-screenshots.jpg",
+        "Wireless telemetry CRM Plus",
+        "Prompt visible at the top of the chat: rewrite, then implement, then redo the screenshots.",
+        cue="[IMG] Instruction",
     )
 
-    # 8 Wireless overview
     s = blank(prs)
     rail(s)
     kicker(s, "4 · Test account")
-    title_block(s, "Wireless Telemetry — what landed in Cooper and Co")
-    bullets(
-        s,
-        [
-            "Three industry segments: Oil & Gas, Water & Wastewater, Agriculture",
-            "Territory routing by State and ZIP → Southwest, West Coast, Midwest, Southeast, Northeast",
-            "RFQ Alert and Follow-up when RFQ Requested is true",
-            "SalesIQ visitor lead alert; Convert Sales Ready Leads",
-            "Sample accounts, leads, and deals ready for screenshots",
-        ],
-        size=18,
-    )
-    footer(s, "Wireless Telemetry build")
-    set_notes(s, "This is the live proof of the assigned draft, not a mock.")
-
-    # 9 Sample records table-ish
-    s = blank(prs)
-    rail(s)
-    kicker(s, "4 · Test account")
-    title_block(s, "Records to open live")
-    bullets(
-        s,
-        [
-            "Account — Permian Oil Sensors LLC (Oil & Gas / Southwest)",
-            "Account — Bay Area Water Authority (Water / West Coast)",
-            "Account — Midwest AgriSense Co (Agriculture / Midwest)",
-            "Lead — Claire Henderson RFQ (48 sensors + 4 gateways)",
-            "Deal — Permian Basin SCADA Rollout · Bay Area Water Telemetry · Midwest Sensor Grid",
-        ],
-        size=18,
-    )
-    footer(s, "Sample data", "OPEN CRM")
-    set_notes(
-        s,
-        f"Permian account: {BASE}/tab/Accounts/902823000002404001\n"
-        f"Claire lead: {BASE}/tab/Leads/902823000002399091\n"
-        f"Permian deal: {BASE}/tab/Potentials/902823000002397002",
-    )
-
-    # 10-12 IMG slides
-    add_screenshot_slide(
-        prs,
-        "4 · Test account",
-        "Permian Oil Sensors — account still",
-        IMG / "10-crm-permian-account.jpg",
-        "Account screenshot",
-        f"Capture {BASE}/tab/Accounts/902823000002404001",
-        cue="[IMG] Account",
-    )
-    add_screenshot_slide(
-        prs,
-        "4 · Test account",
-        "Claire Henderson — RFQ lead still",
-        IMG / "11-crm-rfq-lead.jpg",
-        "Lead screenshot",
-        f"Capture {BASE}/tab/Leads/902823000002399091 — show RFQ fields and Product Interest",
-        cue="[IMG] Lead",
-    )
-    add_screenshot_slide(
-        prs,
-        "4 · Test account",
-        "Territory + RFQ workflows",
-        IMG / "12-crm-territory-workflows.jpg",
-        "Workflow screenshot",
-        "Setup → Automation → Workflow Rules. Filter Assign * and RFQ Alert.",
-        cue="[IMG] Workflows",
-    )
-
-    # 13 Final proof
-    s = blank(prs)
-    rail(s)
-    kicker(s, "4 · Final output")
-    title_block(s, "What we show as “done” in the test account")
-    bullets(
-        s,
-        [
-            "Deals: Permian Basin SCADA (Full Suite), Bay Area Water Telemetry (SCADA), Midwest Sensor Grid (Sensors)",
-            "Workflows: Assign * Leads/Deals by territory, Stamp Territory State/ZIP, RFQ Alert, SalesIQ Visitor Alert",
-            "Hero screenshot: Permian Basin SCADA Rollout deal page",
-            "Write-up next: Features used · Solution · Result — with anonymized stills",
-        ],
-        size=18,
-    )
+    title_block(s, "What the test account shows")
+    bullets(s, [
+        "Ed Nova CRM Plus, Accounts",
+        "Permian Oil Sensors LLC",
+        "Bay Area Water Authority",
+        "Midwest AgriSense Co",
+        "This list is the output of implementing the draft",
+    ])
     footer(s, "Final output")
-    set_notes(s, "Pause on the hero deal still. That is the “final screenshot” beat.")
+    set_notes(s, "Other accounts from other use cases are on the same list. Point at the three telemetry accounts.")
 
-    # 14 Final IMG
     add_screenshot_slide(
-        prs,
-        "4 · Final output",
-        "Hero still — Permian Basin SCADA Rollout",
-        IMG / "14-final-screenshot.jpg",
-        "Final screenshot",
-        f"Capture {BASE}/tab/Potentials/902823000002397002 as the Results hero image.",
+        prs, "4 · Test account", "Accounts in the test account",
+        IMG / "04-crmplus-accounts.jpg",
+        "Ed Nova · Accounts",
+        "crmplus.zoho.in/cooperandco · org60040760589 · Accounts list.",
+        cue="[IMG] Accounts",
+    )
+
+    s = blank(prs)
+    rail(s)
+    kicker(s, "4 · Final screenshot")
+    title_block(s, "The hero still of the build")
+    bullets(s, [
+        "One screenshot of Wireless Telemetry as it stands in the test account",
+        "This is the still that sits on the result of the use case",
+        "Drop it on the next slide before the talk",
+    ])
+    footer(s, "Final screenshot")
+    set_notes(s, "Placeholder until the hero capture is dropped in.")
+
+    add_screenshot_slide(
+        prs, "4 · Final screenshot", "Drop the hero still here",
+        IMG / "05-final-screenshot.jpg",
+        "Result still",
+        "Replace with the finished Wireless Telemetry screenshot from the test account.",
         cue="[IMG] Final",
     )
 
-    # 15 Published
     s = blank(prs)
     rail(s)
     kicker(s, "5 · Published")
-    title_block(s, "End on a real Zoho CRM use case")
-    bullets(
-        s,
-        [
-            "Published pages live under zoho.com/crm/resources/usecases/",
-            "Example of the end state (wireless / IoT-adjacent, live on the site):",
-            "Property tech company automates lead-to-appointment with Zia Agents",
-            "Format reference also used in edits: Non-profit uses Zoho CRM",
-            "Names and screenshots are anonymized before anything goes public",
-        ],
-        size=18,
-    )
-    footer(s, "Published example", "OPEN USECASE URL")
-    set_notes(
-        s,
-        "Open https://www.zoho.com/crm/resources/usecases/property-tech-company-automates-lead-to-appointment-with-zia-agents.html\n"
-        "Also keep nonprofit style link handy: "
-        "https://www.zoho.com/crm/resources/usecases/non-profit-uses-zoho-crm.html",
-    )
+    title_block(s, "Close on the published use case")
+    bullets(s, [
+        "The end state is the published Wireless Telemetry CRM Plus page",
+        "Same story the test account proved, anonymized for the site",
+        "Leave that page up for questions",
+    ])
+    footer(s, "Published example", "OPEN THE PAGE")
+    set_notes(s, "Open the live Wireless Telemetry CRM Plus use case. Drop a still on the next slide.")
 
-    # 16 Cheat sheet
-    s = blank(prs)
-    rail(s)
-    kicker(s, "Presenter")
-    title_block(s, "URL cheat sheet", size=32)
-    bullets(
-        s,
-        [
-            f"Org home — {BASE}/",
-            "Permian account — .../tab/Accounts/902823000002404001",
-            "Claire RFQ lead — .../tab/Leads/902823000002399091",
-            "Permian deal — .../tab/Potentials/902823000002397002",
-            "Bay Area deal — .../tab/Potentials/902823000002397003",
-            "Midwest deal — .../tab/Potentials/902823000002397004",
-            "Workflows — Setup → Automation → Workflow Rules",
-        ],
-        size=16,
+    add_screenshot_slide(
+        prs, "5 · Published", "Published Wireless Telemetry CRM Plus",
+        IMG / "06-published-usecase.jpg",
+        "Published page",
+        "Replace with the live published use-case page.",
+        cue="[IMG] Published",
     )
-    footer(s, "Cheat sheet", "PRESENTER ONLY")
-    set_notes(s, "Leave this up only if someone asks for paths. Prefer live CRM clicks.")
 
     prs.save(OUT)
     print("wrote", OUT, OUT.stat().st_size)
