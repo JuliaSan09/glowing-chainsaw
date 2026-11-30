@@ -1,36 +1,35 @@
-# Cursor, Zoho MCP, the test account
+# Cursor · Zoho MCP · Test account
 
-Zoho Show deck for the Wireless Telemetry CRM Plus workflow.
+Sparse Zoho Show deck. Image-first. Nine slides.
 
-Zoho MCP is the catalyst. Cursor and the Ed Nova test account are the reactants. An agent hands over the first draft. We implement it, reshoot it, and close on the published page.
+## What to give Claude
 
-## Zia Generate
+1. **[CLAUDE-RUNBOOK.md](CLAUDE-RUNBOOK.md)** — step-by-step build instructions
+2. **[Cursor-MCP-Usecase-Screenshots.zip](Cursor-MCP-Usecase-Screenshots.zip)** — downloadable images
 
-Open [COPY-INTO-ZIA.md](COPY-INTO-ZIA.md) or [copy-into-zia.html](copy-into-zia.html).
+Or open the zip under `download/`.
 
-1. Slide Limit **Largest**, Tone **Professional**, Visual Style **Content with Placeholders**.
-2. Paste [zia-generate-prompt.txt](zia-generate-prompt.txt) (1,835 / 2,500).
-3. Drop the JPEGs from [Cursor-MCP-Usecase-Screenshots.zip](Cursor-MCP-Usecase-Screenshots.zip) onto the `[IMG]` slides.
+## Images in the zip
 
-## Import the PPTX
+| File | Step |
+| --- | --- |
+| `01-add-to-cursor.jpg` | Connect Zoho MCP → Cursor |
+| `02-mcp-servers-on.jpg` | MCP servers on in Cursor |
+| `03-chat-instruction.jpg` | Ask for rewrite / implement / screenshots |
+| `04-test-account-accounts.jpg` | Ed Nova Accounts output |
+| `05-hero-result.jpg` | **Replace** with final test-account still |
+| `06-published-page.jpg` | **Replace** with published Wireless Telemetry page |
 
-[Cursor-MCP-Usecase-Demo.pptx](Cursor-MCP-Usecase-Demo.pptx) already contains the four live stills. Slides for the hero screenshot and the published page are labeled frames until those captures are dropped in.
+## Optional: Zia Generate
+
+Paste [zia-generate-prompt.txt](zia-generate-prompt.txt), then drop the JPEGs onto `[IMG]` slides. Prefer the Claude runbook if Zia over-writes text.
+
+## Optional: import PPTX
+
+[Cursor-MCP-Usecase-Demo.pptx](Cursor-MCP-Usecase-Demo.pptx)
 
 ```bash
 cd docs/mcp-usecase-show
 pip install -r requirements.txt
 python3 build_presentation.py
 ```
-
-## Slide map
-
-| Slide | Beat | Visual |
-| ---: | --- | --- |
-| 1 | Title | Cursor, Zoho MCP, the test account |
-| 2 | Analogy | MCP is the catalyst |
-| 3–6 | 1 Connect | Add to Cursor, then the MCP panel in the Wireless telemetry chat |
-| 7 | 2 Draft | An agent writes the draft. We implement it and make it better |
-| 8–9 | 3 Screenshots | The chat instruction, and where the stills go |
-| 10–11 | 4 Output | Ed Nova Accounts: Permian, Bay Area Water, Midwest AgriSense |
-| 12–13 | 4 Final still | Hero screenshot of the test-account build |
-| 14–15 | 5 Published | Wireless Telemetry CRM Plus use case |

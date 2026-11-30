@@ -2,93 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Copy into Zoho Show Zia — Cursor MCP use case</title>
+  <title>Claude / Zia pack — Cursor · Zoho MCP · Test account</title>
   <style>
     :root { font-family: Calibri, Segoe UI, sans-serif; color: #1b2433; }
     body { max-width: 920px; margin: 32px auto; padding: 0 20px 80px; }
     h1 { color: #0b1f3a; }
     .kicker { color: #c4292e; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
-    textarea { width: 100%; min-height: 420px; font: 14px/1.4 ui-monospace, Menlo, monospace; padding: 12px; box-sizing: border-box; }
-    button { background: #c4292e; color: #fff; border: 0; padding: 10px 18px; font-size: 16px; cursor: pointer; }
+    textarea { width: 100%; min-height: 280px; font: 14px/1.4 ui-monospace, Menlo, monospace; padding: 12px; box-sizing: border-box; }
+    button { background: #c4292e; color: #fff; border: 0; padding: 10px 18px; font-size: 16px; cursor: pointer; margin-right: 8px; }
     button:hover { background: #a21f24; }
-    table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
-    td, th { border: 1px solid #d5dee8; padding: 8px 10px; text-align: left; }
     figure { margin: 24px 0; padding: 12px; background: #f3f5f8; }
     img { max-width: 100%; height: auto; display: block; }
     figcaption { margin-top: 8px; color: #4a5568; }
     code { background: #f3f5f8; padding: 1px 4px; }
     .ok { color: #1f7a6e; font-weight: 700; margin-left: 8px; }
+    a.dl { display: inline-block; margin: 12px 0 24px; font-weight: 700; color: #c4292e; }
   </style>
 </head>
 <body>
-  <p class="kicker">Zoho Show · Generate a presentation using Zia</p>
-  <h1>Copy the prompt, then drop in the images</h1>
-  <p>Zia’s 2,500-character box cannot hold JPEGs. Copy the prompt, generate, then insert the pictures on this page onto the <code>[IMG]</code> slides.</p>
+  <p class="kicker">Download · then hand to Claude</p>
+  <h1>Sparse deck pack</h1>
+  <p>Give Claude <code>CLAUDE-RUNBOOK.md</code> and the image zip. Nine slides. Titles + images only.</p>
+  <p><a class="dl" href="Cursor-MCP-Usecase-Screenshots.zip">Download Cursor-MCP-Usecase-Screenshots.zip</a></p>
 
-  <h2>Settings</h2>
-  <table>
-    <tr><th>Slide Limit</th><td>Largest (not Small)</td></tr>
-    <tr><th>Content Tone</th><td>Professional</td></tr>
-    <tr><th>Visual Style</th><td>Content with Placeholders</td></tr>
-    <tr><th>Theme</th><td>Basic or Executive</td></tr>
-  </table>
-
-  <h2>Prompt (1,835 / 2,500)</h2>
+  <h2>Optional Zia prompt</h2>
   <p><button type="button" id="copy">Copy prompt</button><span id="ok" class="ok" hidden>Copied</span></p>
   <textarea id="prompt" readonly></textarea>
 
-  <h2>Insert these JPEGs after Generate</h2>
-  <p>Download <code>Cursor-MCP-Usecase-Screenshots.zip</code> if this page cannot see the <code>images/</code> folder. Slides 13 and 15 are still empty frames.</p>
-
+  <h2>Images</h2>
   <figure>
-    <figcaption><strong>Slide 4</strong> — <code>01-zoho-mcp-add-to-cursor.jpg</code></figcaption>
-    <img src="images/01-zoho-mcp-add-to-cursor.jpg" alt="Add Zoho MCP to Cursor">
+    <figcaption><strong>01</strong> — Add Zoho MCP to Cursor</figcaption>
+    <img src="images/01-add-to-cursor.jpg" alt="Add to Cursor">
   </figure>
   <figure>
-    <figcaption><strong>Slide 6</strong> — <code>02-cursor-mcp-panel.jpg</code></figcaption>
-    <img src="images/02-cursor-mcp-panel.jpg" alt="Cursor MCP panel">
+    <figcaption><strong>02</strong> — MCP servers on</figcaption>
+    <img src="images/02-mcp-servers-on.jpg" alt="MCP panel">
   </figure>
   <figure>
-    <figcaption><strong>Slide 9</strong> — <code>03-instruct-screenshots.jpg</code></figcaption>
-    <img src="images/03-instruct-screenshots.jpg" alt="Screenshot instruction in the Wireless telemetry chat">
+    <figcaption><strong>03</strong> — Chat instruction</figcaption>
+    <img src="images/03-chat-instruction.jpg" alt="Instruction">
   </figure>
   <figure>
-    <figcaption><strong>Slide 11</strong> — <code>04-crmplus-accounts.jpg</code></figcaption>
-    <img src="images/04-crmplus-accounts.jpg" alt="Ed Nova accounts list">
+    <figcaption><strong>04</strong> — Test account Accounts</figcaption>
+    <img src="images/04-test-account-accounts.jpg" alt="Accounts">
   </figure>
 
   <script>
-    const prompt = `Professional 16:9 internal demo. Sparse slides, large titles. Do not reorder. After each [IMG] make a full-slide image placeholder. Do not name any person.
+    const prompt = document.querySelector ? null : null;
+  </script>
+  <script>
+    const text = `16:9. Sparse. Large titles. One image per content slide. No bullet lists. Do not reorder. After each [IMG] make a full-slide image placeholder. Do not name any person.
 
-Title: Cursor, Zoho MCP, the test account
-Subtitle: Wireless Telemetry on CRM Plus. Zoho MCP is the catalyst.
-
-Analogy: Cursor and the test account are the reactants. Zoho MCP is the catalyst. It does not write the use case and it is not the CRM. It lets Cursor act inside the test account. The product is the Wireless Telemetry build, then the published page.
+Title: Cursor · Zoho MCP · Test account
+Subtitle: Zoho MCP is the catalyst · Wireless Telemetry CRM Plus
 
 1 Title
-2 The reaction: Cursor + Zoho MCP + Ed Nova CRM Plus. Portal crmplus.zoho.in/cooperandco. Org org60040760589.
-3 Show and tell — Zoho MCP connected to Cursor. Client = Cursor. Button = Add to Cursor. API key stays masked.
-4 [IMG] 01-zoho-mcp-add-to-cursor.jpg
-5 Show and tell — same link inside the Wireless telemetry CRM Plus chat. Zoho-CRM-Data-Metadata, CRM-Automation-Workflows, and Custom-views are on.
-6 [IMG] 02-cursor-mcp-panel.jpg
-7 Draft: an agent writes the first use case and hands it over. We do not generate it. We implement that draft in the test account and make it better.
-8 Instruct screenshots in that chat: "Let's implement this. Two steps — first rewrite this into the use case as part of the solutions. Show me the rewritten document, then implement it in the test account and redo the screenshots." Place the stills in the use-case write-up, on the solution and the result.
-9 [IMG] 03-instruct-screenshots.jpg
-10 Test-account output: Ed Nova Accounts. Permian Oil Sensors LLC, Bay Area Water Authority, Midwest AgriSense Co.
-11 [IMG] 04-crmplus-accounts.jpg
-12 Final screenshot: Wireless Telemetry as built in the test account. Hero still for the result.
-13 [IMG] 05-final-screenshot.jpg
-14 Close on the published Wireless Telemetry CRM Plus use case.
-15 [IMG] 06-published-usecase.jpg`;
+2 Step 1 — Connect Zoho MCP to Cursor
+3 [IMG] 01-add-to-cursor.jpg
+4 Step 1 — MCP on in Cursor
+5 [IMG] 02-mcp-servers-on.jpg
+6 Step 2 — Take the agent draft. One line only: An agent wrote the first draft. We implement it and make it better.
+7 Step 3 — Ask for screenshots
+8 [IMG] 03-chat-instruction.jpg
+9 Step 4 — Test account
+10 [IMG] 04-test-account-accounts.jpg
+11 Step 4 — Final screenshot
+12 [IMG] 05-hero-result.jpg
+13 Step 5 — Published use case
+14 [IMG] 06-published-page.jpg
+15 Questions`;
     const ta = document.getElementById("prompt");
-    ta.value = prompt;
+    ta.value = text;
     document.getElementById("copy").onclick = async () => {
       ta.select();
-      try {
-        await navigator.clipboard.writeText(prompt);
-      } catch (e) {
-        document.execCommand("copy");
-      }
+      try { await navigator.clipboard.writeText(text); } catch (e) { document.execCommand("copy"); }
       document.getElementById("ok").hidden = false;
     };
   </script>
