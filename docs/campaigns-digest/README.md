@@ -22,6 +22,15 @@ Editable newsletter drafts for **The Campaigns Digest**, modeled on existing CRM
 - Update month name, sign-off title, and social footer as needed.
 - Move final HTML into Zoho Campaigns email builder when ready to send.
 
+## Layout notes (from CRM Digest)
+
+- Canvas: `#d6d6d6` page, 600px white card, Manrope, 30px side padding
+- Title: 34px bold centered · Section heads: 22px bold · Body: 18px / 36px line-height
+- Links: `#0067ff` underlined text (no button CTAs)
+- Feature callout (Draft A): rounded blue panel `#0067ff`, yellow heading `#ffc600`, white body
+- Feature bullets: green check image (`assets/tick.png`) + indented copy
+- Footer: social icons → 10px copyright `#616161` → 600×4 Zoho color strip (`assets/color-strip.png`)
+
 ## Sources used for this draft
 
 - What's New: MCP for Campaigns (Oct 2026), WhatsApp template quality ratings (Sep 2026), WhatsApp Coexistence (Aug 2026), Campaigns 3.0 / Zia AI highlights
