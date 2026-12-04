@@ -2,17 +2,19 @@
 
 Editable newsletter drafts for **The Campaigns Digest**, modeled on existing CRM Digest emails and filled from [What's New in Zoho Campaigns](https://www.zoho.com/campaigns/whats-new.html).
 
-| Draft | Format match | File |
-| --- | --- | --- |
-| **A — Feature / AI focus** | [March CRM Digest](https://zoho-ztl.campaign-view.in/ua/SharedView?od=3z719d005179b9f5232783cf8ed45b2bab3da7ca4f02a6ad2c2040236dfd154c6e&cno=11a2b0b1d36a7eb&cd=13f31fb1c3517475) | [01-feature-ai-digest.html](01-feature-ai-digest.html) · [01-feature-ai-digest.md](01-feature-ai-digest.md) |
-| **B — Updates + customer stories** | [February CRM Digest](https://zoho-ztl.campaign-view.in/ua/SharedView?od=3z719d005179b9f5232783cf8ed45b2bab3da7ca4f02a6ad2c2040236dfd154c6e&cno=129de783300171&cd=13f31fb168d312a9) | [02-updates-customer-stories.html](02-updates-customer-stories.html) · [02-updates-customer-stories.md](02-updates-customer-stories.md) |
+**Start here for editing:** [COPY-INTO-WRITER.md](COPY-INTO-WRITER.md)
+
+| Draft | Format match | Writer-ready (edit me) | Preview / source |
+| --- | --- | --- | --- |
+| **A — Feature / AI focus** | [March CRM Digest](https://zoho-ztl.campaign-view.in/ua/SharedView?od=3z719d005179b9f5232783cf8ed45b2bab3da7ca4f02a6ad2c2040236dfd154c6e&cno=11a2b0b1d36a7eb&cd=13f31fb1c3517475) | [01-feature-ai-digest-WRITER.docx](01-feature-ai-digest-WRITER.docx) | [`.html`](01-feature-ai-digest.html) · [`.md`](01-feature-ai-digest.md) |
+| **B — Updates + customer stories** | [February CRM Digest](https://zoho-ztl.campaign-view.in/ua/SharedView?od=3z719d005179b9f5232783cf8ed45b2bab3da7ca4f02a6ad2c2040236dfd154c6e&cno=129de783300171&cd=13f31fb168d312a9) | [02-updates-customer-stories-WRITER.docx](02-updates-customer-stories-WRITER.docx) | [`.html`](02-updates-customer-stories.html) · [`.md`](02-updates-customer-stories.md) |
 
 ## How to open in Zoho Writer
 
-1. Open [Zoho Writer](https://writer.zoho.com).
-2. **Create** → blank document (or Import).
-3. Prefer the **`.html`** file: Writer → **Import** → upload the HTML, **or** open the HTML in a browser → Select all → Copy → Paste into Writer.
-4. Use the **`.md`** file when you want a plain editable outline before restyling.
+1. Download the **`-WRITER.docx`** file.
+2. Open [Zoho Writer](https://writer.zoho.com) → **Import** the `.docx`.
+3. Edit copy, headings, links, and placeholders in Writer as usual.
+4. (Optional) HTML/Markdown remain available for email-layout preview or plain-text editing.
 
 ## What to customize before send
 
