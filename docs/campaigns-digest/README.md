@@ -2,12 +2,14 @@
 
 Editable newsletter drafts for **The Campaigns Digest**, modeled on existing CRM Digest emails and filled from [What's New in Zoho Campaigns](https://www.zoho.com/campaigns/whats-new.html).
 
-**Start here for editing:** [COPY-INTO-WRITER.md](COPY-INTO-WRITER.md)
+**Start here for editing:** [COPY-INTO-WRITER.md](COPY-INTO-WRITER.md)  
+**Claude + Zia Agents prompts:** [PROMPTS-CLAUDE-ZIA.md](PROMPTS-CLAUDE-ZIA.md) · [03-prompts-claude-zia-WRITER.docx](03-prompts-claude-zia-WRITER.docx)
 
 | Draft | Format match | Writer-ready (edit me) | Preview / source |
 | --- | --- | --- | --- |
 | **A — Feature / AI focus** | [March CRM Digest](https://zoho-ztl.campaign-view.in/ua/SharedView?od=3z719d005179b9f5232783cf8ed45b2bab3da7ca4f02a6ad2c2040236dfd154c6e&cno=11a2b0b1d36a7eb&cd=13f31fb1c3517475) | [01-feature-ai-digest-WRITER.docx](01-feature-ai-digest-WRITER.docx) | [`.html`](01-feature-ai-digest.html) · [`.md`](01-feature-ai-digest.md) |
 | **B — Updates + customer stories** | [February CRM Digest](https://zoho-ztl.campaign-view.in/ua/SharedView?od=3z719d005179b9f5232783cf8ed45b2bab3da7ca4f02a6ad2c2040236dfd154c6e&cno=129de783300171&cd=13f31fb168d312a9) | [02-updates-customer-stories-WRITER.docx](02-updates-customer-stories-WRITER.docx) | [`.html`](02-updates-customer-stories.html) · [`.md`](02-updates-customer-stories.md) |
+| **Prompts (Claude / Zia)** | Regenerates A + B via Agent Studio or Claude MCP | [03-prompts-claude-zia-WRITER.docx](03-prompts-claude-zia-WRITER.docx) | [PROMPTS-CLAUDE-ZIA.md](PROMPTS-CLAUDE-ZIA.md) |
 
 ## How to open in Zoho Writer
 

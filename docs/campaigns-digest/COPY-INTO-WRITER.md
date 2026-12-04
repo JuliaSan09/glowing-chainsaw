@@ -6,6 +6,7 @@ Use the **`.docx`** files — they import as normal editable Writer documents (h
 | --- | --- |
 | A — Feature / AI | [01-feature-ai-digest-WRITER.docx](01-feature-ai-digest-WRITER.docx) |
 | B — Updates + customer stories | [02-updates-customer-stories-WRITER.docx](02-updates-customer-stories-WRITER.docx) |
+| Claude + Zia prompts | [03-prompts-claude-zia-WRITER.docx](03-prompts-claude-zia-WRITER.docx) · [PROMPTS-CLAUDE-ZIA.md](PROMPTS-CLAUDE-ZIA.md) |
 
 ## Import steps
 
